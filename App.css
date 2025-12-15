@@ -1,0 +1,356 @@
+/* src/App.css */
+
+/* --- 1. GLOBAL RESET AND COLOR PALETTE --- */
+:root {
+    /* Your Custom Color Palette */
+    --primary-color: #5587B3; /* A slightly deeper blue for better contrast/readability */
+    --secondary-color: #C8D9E6; /* Sky Blue - Used for light accents */
+    --accent-color: #F5EFEB; /* Beige - Used for section backgrounds */
+    
+    --text-dark: #2C3E50; /* Deep dark blue for headings and body text */
+    --text-light: #ffffff; /* White */
+    --bg-light: #FFFFFF; /* White - Main background */
+    --bg-section: var(--accent-color); /* Beige for contrast sections */
+    
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+a:hover {
+    color: #406d99; /* Darker primary hover */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* --- 2. REUSABLE BUTTONS (Buttons and Links) --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 10px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-weight: 600;
+    border: 2px solid transparent;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #406d99;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+/* --- 3. HEADER / NAVIGATION --- */
+.header {
+    background-color: var(--bg-light);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.nav-links a {
+    margin-left: 25px;
+    font-weight: 500;
+    color: var(--text-dark);
+    padding: 5px 0;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.btn-nav {
+    padding: 8px 18px;
+    background-color: var(--primary-color);
+}
+
+/* --- 4. FOOTER --- */
+.footer {
+    background-color: var(--text-dark); /* Dark base for contrast */
+    color: var(--secondary-color);
+    padding-top: 40px;
+    font-size: 0.9rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 180px;
+    margin-bottom: 20px;
+}
+
+.footer-section h4 {
+    color: var(--secondary-color); /* Sky Blue accent */
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.footer-section a {
+    display: block;
+    color: var(--secondary-color);
+    margin-bottom: 8px;
+}
+
+.footer-section a:hover {
+    color: var(--bg-light);
+}
+
+.footer-copyright {
+    text-align: center;
+    padding: 15px 0;
+    color: #8c9fae;
+}
+
+/* --- 5. PAGE SECTIONS & CARDS --- */
+
+/* Hero Section Styling (General) */
+.hero-section {
+    padding: 100px 0;
+    background-color: var(--accent-color); /* Beige Background */
+    margin-bottom: 40px;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.hero-section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+    color: var(--text-dark);
+}
+
+/* Service Card Grid */
+.services-grid, .props-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.service-card {
+    background: var(--bg-light);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+    border-top: 5px solid var(--primary-color); /* Primary accent line */
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.learn-more {
+    font-weight: 600;
+    display: block;
+    margin-top: 15px;
+    color: var(--primary-color);
+}
+
+.cta-section, .cta-internship {
+    padding: 70px 20px;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    text-align: center;
+    
+    /* CRITICAL FIX FOR CENTERING */
+    margin: 60px auto; /* 'auto' for left/right centers the block horizontally */
+    max-width: 1000px; /* Gives the box a manageable width (adjust if needed) */
+    
+    border-radius: 8px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cta-section h2, .cta-internship h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+/* --- 6. FORM STYLING (Contact Page) --- */
+.contact-page {
+    padding: 50px 0;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--accent-color); /* Beige Form Background */
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+/* Form inputs and labels... (similar to previous response, using new colors) */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--primary-color);
+    border: none;
+    font-size: 1.1rem;
+}
+
+.btn-submit:hover {
+    background-color: #406d99;
+}
+
+/* --- 7. ABOUT PAGE & VALUES --- */
+.mission-vision {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.mission-vision .card {
+    flex: 1;
+    padding: 30px;
+    border-left: 5px solid var(--primary-color);
+    background: var(--accent-color);
+}
+
+.core-values ul {
+    list-style: none;
+    padding: 20px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.core-values li {
+    background: var(--bg-light);
+    padding: 15px;
+    border: 1px solid var(--secondary-color);
+    border-radius: 5px;
+}
+
+
+/* --- 8. NOT FOUND PAGE --- */
+.not-found-page {
+    padding: 100px 0;
+    height: 60vh; /* Ensure it takes up most of the viewport height */
+}
+
+/* --- 9. RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        margin-top: 10px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .nav-links a {
+        margin: 5px 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+}
